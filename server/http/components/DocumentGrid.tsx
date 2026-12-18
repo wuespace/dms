@@ -1,4 +1,4 @@
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 import { PropsWithChildren } from "@hono/hono/jsx"
 import { t } from "@wuespace/honolate"
 import { useDocumentGridLayout } from "./DocumentGridLayoutSelector.tsx"
@@ -23,7 +23,7 @@ export function DocumentGrid(
     <>
       <link rel="stylesheet" href="/static/document-grid.css" />
       <div
-        class={cx(
+        class={classNames(
           "document_card_grid",
           !!children && `document_card_grid--${documentGridLayout}`,
         )}

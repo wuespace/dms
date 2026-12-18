@@ -10,10 +10,16 @@ const asnGeneratorUrlSchema = z.string().url().optional()
 const groupNameSchema = z.coerce.string().min(1).max(512)
 const labelSchema = z.string().min(1).max(512)
 const prefixSchema = z.coerce.string().min(1).max(50)
+/**
+ * Name of a Tabler icon (https://tabler.io/icons), e.g. `coins`.
+ * Optional; unknown names fall back to the default folder icon.
+ */
+const iconSchema = z.string().min(1).max(64).optional()
 
 const folderSchema = z.object({
   prefix: prefixSchema,
   label: labelSchema,
+  icon: iconSchema,
   read: groupNameSchema.array().default([]),
   write: groupNameSchema.array().default([]),
   registers: z.record(z.string(), labelSchema),

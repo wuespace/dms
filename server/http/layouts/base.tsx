@@ -1,20 +1,13 @@
 import { PropsWithChildren } from "@hono/hono/jsx"
 import { Style } from "@hono/hono/css"
 import { useRequestContext } from "@hono/hono/jsx-renderer"
-import { routePath } from "@hono/hono/route"
 import { t, useLocale } from "@wuespace/honolate"
+import { AppSidebar } from "../components/app-sidebar/AppSidebar.tsx"
 
 export const BaseLayout = (
   { children }: PropsWithChildren,
 ) => {
   const context = useRequestContext()
-
-  function isActive(path: string, exact = false) {
-    if (exact) {
-      return routePath(context) === path ? "is-active" : ""
-    }
-    return routePath(context).startsWith(path) ? "is-active" : ""
-  }
 
   const langSwitcherTitle = useLocale() === "de"
     ? t`Switch language to English`
@@ -94,72 +87,9 @@ export const BaseLayout = (
             </form>
           </div>
         </header>
-        <nav id="layout__sidebar" className="section">
-          <aside class="menu">
-            <p className="menu-label">General</p>
-            <ul className="menu-list">
-              <li>
-                <a href="/" class={isActive("/", true)}>
-                  {t`Dashboard`}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/inbox"
-                  class={isActive("/inbox")}
-                >
-                  {t`Inbox`}{" "}
-                  <span
-                    className="tag inbox-counter"
-                    hx-get="/inbox/count"
-                    hx-trigger="load, every 10s"
-                  >
-                    -
-                  </span>
-                </a>
-              </li>
-            </ul>
-            <p className="menu-label">
-              {t`Documents`}
-            </p>
-            <ul className="menu-list">
-              <li>
-                <a
-                  href="/files"
-                  class={isActive("/files")}
-                >
-                  {t`File Cabinet`}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/search"
-                  class={isActive("/search")}
-                >
-                  {t`Search`}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/upload"
-                  class={isActive("/upload")}
-                >
-                  {t`Upload a Document`}
-                </a>
-              </li>
-            </ul>
-            <p className="menu-label">
-              {t`User`}
-            </p>
-            <ul className="menu-list">
-              <li>
-                <a href="/logout">
-                  {t`Logout`}
-                </a>
-              </li>
-            </ul>
-          </aside>
-        </nav>
+        <div id="layout__sidebar">
+          <AppSidebar />
+        </div>
         <main id="layout__main" className="">
           {children}
         </main>

@@ -1,4 +1,5 @@
-import { css, cx } from "@hono/hono/css"
+import { css } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 
 export interface ActionButtonProps {
   /**
@@ -35,7 +36,7 @@ export function ActionButton(props: ActionButtonProps) {
     >
       <button
         type="submit"
-        className={cx(
+        className={classNames(
           "button",
           props.color === "primary" && "is-primary",
           props.color === "danger" && "is-danger",

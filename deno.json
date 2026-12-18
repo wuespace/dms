@@ -25,6 +25,7 @@
     "@std/testing": "jsr:@std/testing@^1.0.16",
     "@std/ulid": "jsr:@std/ulid@^1.0.0",
     "@std/yaml": "jsr:@std/yaml@^1.0.10",
+    "@tabler/icons": "npm:@tabler/icons@^3.59.0",
     "@wuespace/envar": "jsr:@wuespace/envar@^1.1.1",
     "@wuespace/honolate": "jsr:@wuespace/honolate@^0.2.0",
     "@yaireo/tagify": "npm:@yaireo/tagify@^4.35.5",

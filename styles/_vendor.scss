@@ -1,0 +1,41 @@
+/* Tagify */
+.tags-input {
+  height: auto;
+
+  --tag-bg: var(--bulma-scheme-main-ter);
+  --tag-hover: var(--bulma-scheme-main-bis);
+  --tag-text-color: var(--bulma-text);
+  --tag-remove-bg: var(--bulma-danger-soft);
+  --tag-remove-btn-color: var(--bulma-danger-soft-invert);
+  --tag-remove-btn-bg: var(--bulma-danger-primary);
+  --tag-remove-btn-bg--hover: var(--bulma-danger-dark);
+  --input-color: var(--bulma-text);
+
+  --tag-invalid-bg: var(--bulma-warning-soft);
+  --tag-invalid-color: var(--bulma-warning-soft-invert);
+}
+
+:root {
+  --tagify-dd-color-primary: var(--bulma-primary);
+  --tagify-dd-bg-color: var(--bulma-scheme-main-bis);
+  --tagify-dd-text-color: var(--bulma-text);
+}
+
+/* FilePond */
+.file-upload {
+  cursor: pointer;
+
+  .filepond--drop-label {
+    color: var(--bulma-text);
+  }
+
+  .filepond--panel-root {
+    background: var(--bulma-scheme-main-bis);
+  }
+
+  &:hover {
+    .filepond--panel-root {
+      background: var(--bulma-scheme-main-ter);
+    }
+  }
+}

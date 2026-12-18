@@ -33,6 +33,8 @@ services:
           action: rebuild
         - path: ./client
           action: rebuild
+        - path: ./styles
+          action: rebuild
         - path: ./theme.scss
           action: rebuild
         - path: ./scripts

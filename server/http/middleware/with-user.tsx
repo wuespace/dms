@@ -16,6 +16,14 @@ import { redactContent } from "../../document-lifecycle/util/redact.ts"
 import { getLogger, runWithLogContext } from "../../log.ts"
 import { SYSTEM_USER, type User } from "../../model/user.ts"
 
+/** Context variables set by {@link withUser}. */
+export type WithUserEnv = {
+  Variables: {
+    readonly user: User
+    readonly oidcClaimsHook: typeof oidcClaimsHook
+  }
+}
+
 /**
  * Middleware that ensures the request is authenticated and attaches the user to the context.
  * If the request is to the OIDC callback endpoint, it processes the OAuth callback.
@@ -25,12 +33,7 @@ import { SYSTEM_USER, type User } from "../../model/user.ts"
  * @returns Middleware that attaches the authenticated user to the context.
  * @throws LocalizedHttpException if authentication fails or if the system user is used.
  */
-export const withUser = createMiddleware<{
-  Variables: {
-    readonly user: User
-    readonly oidcClaimsHook: typeof oidcClaimsHook
-  }
-}>(async (c, next) => {
+export const withUser = createMiddleware<WithUserEnv>(async (c, next) => {
   if (c.get("user")) {
     // apperently, we've already run this middleware
     return next()

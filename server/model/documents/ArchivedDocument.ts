@@ -70,6 +70,10 @@ export class ArchivedDocumentModel extends BaseModel<ArchivedDocument> {
     return this._find([this.readPermissionQuery, ...additionalQueries])
   }
 
+  count(...additionalQueries: Query[]): AsyncResult<number, Error> {
+    return this._count([this.readPermissionQuery, ...additionalQueries])
+  }
+
   search(
     query: string,
     ...additionalQueries: Query[]

@@ -4,17 +4,23 @@ import { LocalizedHttpException, lt } from "@wuespace/honolate"
 import { getDB } from "../../db/getDB.ts"
 import { Config } from "../../getConfig.ts"
 
+/** Context variables set by {@link withDB}. */
+export type WithDBEnv = {
+  Variables: {
+    readonly db: Database
+  }
+}
+
 /**
  * Middleware that ensures a database connection is available in the context.
  * If not already present, it initializes the connection using the provided configuration.
  * @throws {LocalizedHttpException} If configuration is missing or database connection fails.
  */
-export const withDB = createMiddleware<{
-  Variables: {
-    readonly config?: Config
-    readonly db: Database
+export const withDB = createMiddleware<
+  WithDBEnv & {
+    Variables: { readonly config?: Config }
   }
-}>(async (c, next) => {
+>(async (c, next) => {
   if (c.get("db")) {
     return next()
   }

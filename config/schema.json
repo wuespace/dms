@@ -40,6 +40,10 @@
         "label": {
           "type": "string"
         },
+        "icon": {
+          "type": "string",
+          "description": "Optional name of a Tabler icon (https://tabler.io/icons), e.g. \"coins\". Defaults to \"folder\"."
+        },
         "read": {
           "type": "array",
           "items": {

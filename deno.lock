@@ -34,9 +34,10 @@
     "npm:@hono/oidc-auth@^1.7.1": "1.7.1_hono@4.10.4",
     "npm:@hono/sentry@^1.2.2": "1.2.2_hono@4.10.4",
     "npm:@loglayer/transport-simple-pretty-terminal@^2.2.14": "2.2.14",
+    "npm:@tabler/icons@^3.59.0": "3.59.0",
     "npm:@types/node@*": "22.5.4",
-    "npm:@yaireo/tagify@4.35.4": "4.35.4_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1__react@18.3.1",
-    "npm:@yaireo/tagify@^4.35.5": "4.35.5_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1__react@18.3.1",
+    "npm:@yaireo/tagify@4.35.4": "4.35.4_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1",
+    "npm:@yaireo/tagify@^4.35.5": "4.35.5_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1",
     "npm:bulma@*": "1.0.4",
     "npm:bulma@1.0.4": "1.0.4",
     "npm:filepond@4.32.9": "4.32.9",
@@ -335,13 +336,16 @@
         "@sentry/types"
       ]
     },
+    "@tabler/icons@3.59.0": {
+      "integrity": "sha512-NKtHK6GgS2Q6ZwG7PuWyW4omrB57EgxfU202OM6SH6HYff176egrf9k990Q9Ccz7FODPfEMMaA+iPqN6jNiM+w=="
+    },
     "@types/node@22.5.4": {
       "integrity": "sha512-FDuKUJQm/ju9fT/SeX/6+gBzoPzlVCzfzmGkwKvRHQVxi4BntVbyIwf6a4Xn62mrvndLiml6z/UBXIdEVjQLXg==",
       "dependencies": [
         "undici-types"
       ]
     },
-    "@yaireo/tagify@4.35.4_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1__react@18.3.1": {
+    "@yaireo/tagify@4.35.4_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1": {
       "integrity": "sha512-kC+1FEAZEM4DrBmn/wKMnpu5D1Lt1oMt/Wkx+VAdK13a/0B/hY+PWMoZKPePM81TX/VIpf7dstTDg6ckOvbzNw==",
       "dependencies": [
         "prop-types",
@@ -349,7 +353,7 @@
         "react-dom"
       ]
     },
-    "@yaireo/tagify@4.35.5_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1__react@18.3.1": {
+    "@yaireo/tagify@4.35.5_prop-types@15.8.1_react@18.3.1_react-dom@18.3.1": {
       "integrity": "sha512-IJf1z205bocsDoiJ6syqGwW8bY/oCQttpGfMeaeUipbNwmz4j+5oaCT6Gx+Bbu9ToGqGhd0Qo1yjcbJPArjJqg==",
       "dependencies": [
         "prop-types",
@@ -631,6 +635,7 @@
       "npm:@hono/oidc-auth@^1.7.1",
       "npm:@hono/sentry@^1.2.2",
       "npm:@loglayer/transport-simple-pretty-terminal@^2.2.14",
+      "npm:@tabler/icons@^3.59.0",
       "npm:@yaireo/tagify@^4.35.5",
       "npm:filepond@^4.32.10",
       "npm:loglayer@^8.1.0",
