@@ -57,8 +57,9 @@ export const withUser = createMiddleware<{
     )
   }
 
+  // Must be set before the middleware runs: it refreshes the session internally and reads the hook then.
+  c.set("oidcClaimsHook", oidcClaimsHook)
   return await oidcAuthMiddleware()(c as any, async () => {
-    c.set("oidcClaimsHook", oidcClaimsHook) // re-set in case the token gets refreshed
     // "as any" is needed because of incompatible types between node and deno
     // "as User" is safe since we know "oidcClaimsHook" will return a User
     const authorizedUser = await getAuth(c as any) as unknown as User
@@ -110,11 +111,11 @@ async function oidcClaimsHook(
       Array.isArray(roles) ? roles : roles.split(" ")
     ),
   }).safeParse({
-    id: claims?.[oidcConfig.OIDC_UID_CLAIM] ??
+    id: claims?.[oidcConfig.OIDC_UID_CLAIM] ?? orig?.id ??
       orig?.[oidcConfig.OIDC_UID_CLAIM],
-    name: claims?.[oidcConfig.OIDC_NAME_CLAIM] ??
+    name: claims?.[oidcConfig.OIDC_NAME_CLAIM] ?? orig?.name ??
       orig?.[oidcConfig.OIDC_NAME_CLAIM],
-    roles: claims?.[oidcConfig.OIDC_ROLES_CLAIM] ??
+    roles: claims?.[oidcConfig.OIDC_ROLES_CLAIM] ?? orig?.roles ??
       orig?.[oidcConfig.OIDC_ROLES_CLAIM] ?? [],
   })
 
