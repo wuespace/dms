@@ -5,8 +5,6 @@ import { LocalizedHttpException, lt, t } from "@wuespace/honolate"
 import { unprocessedToInbox } from "../../document-lifecycle/unprocessed-to-inbox.ts"
 import { getLogger } from "../../log.ts"
 import { UnprocessedDocumentModel } from "../../model/documents/UnprocessedDocument.ts"
-import { FileUpload } from "../components/FileUpload.tsx"
-import { LinkCard } from "../components/link-card.tsx"
 import { withConfig } from "../middleware/with-config.ts"
 import { withDB } from "../middleware/with-db.ts"
 import { withUser } from "../middleware/with-user.tsx"
@@ -16,24 +14,8 @@ const UPLOAD_DIR = resolve("data/unprocessed")
 
 export const uploadRouter = new Hono()
 
-uploadRouter.get("/", withConfig, (c) => {
-  return c.render(
-    <div class="section">
-      <title>{t`Upload a document - WüSpace DMS`}</title>
-      <h1 class="title is-2">{t`Upload a document`}</h1>
-      {c.var.config.asnGeneratorUrl && (
-        <LinkCard
-          title={t`Generate document (${c.var.config.asnPrefix}) numbers`}
-          subtitle={t`Before you can archive documents using the DMS, you need to generate unique document numbers for them. Follow this link to generate some.`}
-          target="_blank"
-          href={c.var.config.asnGeneratorUrl}
-        />
-      )}
-      <p class="block">{t`Upload a document`}</p>
-      <FileUpload />
-    </div>,
-  )
-})
+// The upload UI lives on the "New document" page.
+uploadRouter.get("/", (c) => c.redirect("/inbox"))
 
 uploadRouter.post("/", withConfig, withDB, withUser, async (c) => {
   c.status(201)

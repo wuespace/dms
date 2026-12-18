@@ -93,6 +93,7 @@ export function DocumentMetadataForm({
       <ASNField
         value={asn}
         required
+        showFolderHint
         asnGeneratorUrl={asnGeneratorUrl}
         data-validator="archive-asn"
       />

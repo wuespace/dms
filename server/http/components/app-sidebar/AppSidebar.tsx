@@ -34,21 +34,16 @@ export function AppSidebar() {
           active={path.startsWith("/search")}
         />
         <SidebarAction
-          href="/upload"
-          icon="upload"
-          label={t`Upload`}
-          active={path.startsWith("/upload")}
-        />
-        <SidebarAction
           href="/inbox"
-          icon="inbox"
-          label={t`Inbox`}
-          active={path.startsWith("/inbox")}
+          icon="file-plus"
+          label={t`New document`}
+          active={path.startsWith("/inbox") || path.startsWith("/upload")}
+          wide
         >
           <span
             className="tag is-rounded inbox-counter"
             hx-get="/inbox/count"
-            hx-trigger="load, every 10s"
+            hx-trigger="load, every 10s, inbox-changed from:body"
           >
             -
           </span>
