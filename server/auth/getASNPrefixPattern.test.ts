@@ -25,4 +25,19 @@ describe("getASNPrefixPattern", () => {
     expect(pattern.test("341")).toBe(true)
     expect(pattern.test("35222")).toBe(true)
   })
+
+  it("should exclude numbers owned by longer prefixes", () => {
+    const pattern = getASNPrefixPattern("9", ["1", "2"], ["91"])
+    expect(pattern.test("91134")).toBe(false)
+    expect(pattern.test("92134")).toBe(true)
+  })
+
+  it("should keep the plain pattern without excluded prefixes", () => {
+    expect(getASNPrefixPattern("9", ["1", "2"]).source).toBe(
+      "^9[12]\\d+$",
+    )
+    expect(getASNPrefixPattern("9", ["1", "2"], []).source).toBe(
+      "^9[12]\\d+$",
+    )
+  })
 })

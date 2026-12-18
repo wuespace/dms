@@ -86,3 +86,44 @@ describe("getAuthorizedPatterns", () => {
     })
   })
 })
+
+describe("getAuthorizedPatterns with nested folder prefixes", () => {
+  const nested: Config = {
+    asnPrefix: "WBD",
+    publicTags: [],
+    folders: [
+      {
+        label: "Nine",
+        prefix: "9",
+        read: [],
+        write: ["nine"],
+        registers: { "1": "One", "2": "Two" },
+      },
+      {
+        label: "Ninety-one",
+        prefix: "91",
+        read: [],
+        write: ["ninetyone"],
+        registers: { "3": "Three" },
+      },
+    ],
+  }
+  const matches = (patterns: RegExp[], asn: string) =>
+    patterns.some((p) => p.test(asn))
+
+  it("should not let folder 9 cover numbers owned by folder 91", () => {
+    const patterns = getAuthorizedPatterns({ roles: ["nine"] }, nested, true)
+    expect(matches(patterns, "92134")).toBe(true)
+    expect(matches(patterns, "91134")).toBe(false)
+    expect(matches(patterns, "91334")).toBe(false)
+  })
+
+  it("should grant folder 91 its own numbers", () => {
+    const patterns = getAuthorizedPatterns(
+      { roles: ["ninetyone"] },
+      nested,
+      true,
+    )
+    expect(matches(patterns, "91334")).toBe(true)
+  })
+})

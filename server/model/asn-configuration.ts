@@ -140,3 +140,24 @@ export function getFolderEntries(
     )
   })
 }
+
+/**
+ * Literal prefixes of other configured folders that take numbers away from
+ * `folder` by longest-prefix matching (folder `9` next to folder `91`: `91`).
+ *
+ * @param folder the folder (an object from `config.folders`)
+ * @param config the application configuration
+ * @returns the shadowing prefixes, deduplicated, in config order
+ */
+export function getShadowingPrefixes(
+  folder: Config["folders"][number],
+  config: Pick<Config, "folders">,
+): string[] {
+  const own = getFolderEntries({ folders: [folder] }).map((f) => f.prefix)
+  const shadowing = config.folders
+    .filter((g) => g !== folder)
+    .flatMap((g) => getFolderEntries({ folders: [g] }))
+    .map((g) => g.prefix)
+    .filter((p) => own.some((o) => p.length > o.length && p.startsWith(o)))
+  return [...new Set(shadowing)]
+}
