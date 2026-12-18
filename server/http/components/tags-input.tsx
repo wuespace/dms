@@ -1,4 +1,4 @@
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 import { LocalizedHttpException, lt } from "@wuespace/honolate"
 import { parseTags } from "../../model/tags.ts"
 
@@ -24,7 +24,7 @@ export function TagsInput(
   }
   return (
     <input
-      class={cx("input tags-input")}
+      class={classNames("input tags-input")}
       name={name}
       value={tagsValue.join(",")}
       required={required}

@@ -1,5 +1,5 @@
 import { PropsWithChildren } from "@hono/hono/jsx"
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 
 export interface ReadOnlyValueProps {
   label?: string
@@ -23,7 +23,7 @@ export function ReadOnlyValue(
           {label}
         </p>
       )}
-      <p className={cx("title is-4", tags && "tags are-medium")}>
+      <p className={classNames("title is-4", tags && "tags are-medium")}>
         {children}
       </p>
     </div>

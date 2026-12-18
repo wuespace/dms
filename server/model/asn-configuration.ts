@@ -105,3 +105,59 @@ export function getFolderInformation(asn: string, config: Config) {
     }
   }
 }
+
+/**
+ * A folder as it gets displayed in the UI.
+ *
+ * Range prefixes like `[1-4]` in the configuration are expanded into one
+ * entry per number, so `prefix` is always a concrete prefix (e.g. `"3"`).
+ */
+export type FolderEntry = Config["folders"][number]
+
+/**
+ * Returns the folders from the configuration as they get displayed in the UI.
+ *
+ * Folders with a range prefix (e.g. `[1-4]`, inclusive) are expanded into one
+ * folder per number in the range. All other folders are returned unchanged.
+ * The order of the configuration is preserved.
+ *
+ * @param config the application configuration
+ * @returns the expanded list of folders
+ */
+export function getFolderEntries(
+  config: Pick<Config, "folders">,
+): FolderEntry[] {
+  return config.folders.flatMap((folder) => {
+    const range = /^\[(\d+)-(\d+)\]$/.exec(folder.prefix)
+    if (!range) {
+      return [folder]
+    }
+    const start = parseInt(range[1])
+    const end = parseInt(range[2])
+    return Array.from(
+      { length: Math.max(0, end - start + 1) },
+      (_, i) => ({ ...folder, prefix: `${start + i}` }),
+    )
+  })
+}
+
+/**
+ * Literal prefixes of other configured folders that take numbers away from
+ * `folder` by longest-prefix matching (folder `9` next to folder `91`: `91`).
+ *
+ * @param folder the folder (an object from `config.folders`)
+ * @param config the application configuration
+ * @returns the shadowing prefixes, deduplicated, in config order
+ */
+export function getShadowingPrefixes(
+  folder: Config["folders"][number],
+  config: Pick<Config, "folders">,
+): string[] {
+  const own = getFolderEntries({ folders: [folder] }).map((f) => f.prefix)
+  const shadowing = config.folders
+    .filter((g) => g !== folder)
+    .flatMap((g) => getFolderEntries({ folders: [g] }))
+    .map((g) => g.prefix)
+    .filter((p) => own.some((o) => p.length > o.length && p.startsWith(o)))
+  return [...new Set(shadowing)]
+}

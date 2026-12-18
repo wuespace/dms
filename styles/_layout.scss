@@ -1,0 +1,55 @@
+/* Base rules and application layout */
+* {
+  box-sizing: border-box;
+}
+
+pre {
+  white-space: pre-wrap;
+}
+
+:root {
+  --bulma-body-overflow-y: auto;
+}
+/* Application Layout */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-areas: "header header" "sidebar main";
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 320px 1fr;
+
+  @media screen and (max-width: 768px) {
+    display: block;
+
+    > * {
+      overflow: visible !important;
+    }
+  }
+}
+
+#layout__header {
+  grid-area: header;
+}
+
+#layout__sidebar {
+  grid-area: sidebar;
+  border-right: 1px solid var(--bulma-border-weak);
+  @media screen and (min-width: 768px) {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+  }
+}
+
+#layout__main {
+  grid-area: main;
+  @media screen and (min-width: 768px) {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+  }
+}

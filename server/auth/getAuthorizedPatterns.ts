@@ -1,4 +1,5 @@
 import { getASNPrefixPattern } from "./getASNPrefixPattern.ts"
+import { getShadowingPrefixes } from "../model/asn-configuration.ts"
 import { Config } from "../getConfig.ts"
 import { User } from "../model/user.ts"
 
@@ -18,8 +19,13 @@ export function getAuthorizedPatterns(
   requireWritePermissions: boolean,
 ): RegExp[] {
   const asnPatterns = [] as RegExp[]
-  for (const { prefix, registers, read, write } of config.folders) {
-    const pattern = getASNPrefixPattern(prefix, Object.keys(registers))
+  for (const folder of config.folders) {
+    const { prefix, registers, read, write } = folder
+    const pattern = getASNPrefixPattern(
+      prefix,
+      Object.keys(registers),
+      getShadowingPrefixes(folder, config),
+    )
 
     if (write.some((role: string) => user.roles.includes(role))) {
       // User has write (and, implicitly, read) permissions for this pattern

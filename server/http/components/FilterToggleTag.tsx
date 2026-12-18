@@ -1,6 +1,6 @@
 import { useRequestContext } from "@hono/hono/jsx-renderer"
 import { parseTag, parseTags } from "../../model/tags.ts"
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 import { t } from "@wuespace/honolate"
 
 /**
@@ -22,7 +22,9 @@ export function FilterToggleTag(
 ) {
   if (!interactive) {
     return (
-      <span class={cx("tag filter_toggle_tag filter_toggle_tag--static")}>
+      <span
+        class={classNames("tag filter_toggle_tag filter_toggle_tag--static")}
+      >
         {tag}
       </span>
     )
@@ -53,7 +55,7 @@ export function FilterToggleTag(
         : t`Add tag filter ${currentTag}`}
       name="tags"
       value={newValueParam ?? ""}
-      class={cx(
+      class={classNames(
         "tag filter_toggle_tag",
         isActive && "is-primary filter_toggle_tag--active",
       )}

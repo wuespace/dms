@@ -37,6 +37,7 @@ RUN deno install --frozen
 
 # Prepare static files
 COPY theme.scss theme.scss
+COPY styles styles
 COPY client client
 COPY scripts scripts
 

@@ -1,4 +1,4 @@
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 import { t } from "@wuespace/honolate"
 
 /**
@@ -17,7 +17,7 @@ export function AccessNotification(
 ) {
   return (
     <div
-      className={cx(
+      className={classNames(
         "notification",
         hasReadWriteAccess && "is-success",
         hasReadAccess && !hasReadWriteAccess && "is-info",

@@ -10,6 +10,7 @@ asnGeneratorUrl: https://wbd.wuespace.de/
 folders:
   - prefix: "[1-4]" # WBD [1-4]X XXX
     label: Generischer Vereinsöffentlicher Ordner
+    icon: folder
     read: [mitglied]
     write: [mitglied]
     registers:
@@ -26,6 +27,7 @@ folders:
 
   - prefix: 5 # WBD 5X XXX
     label: Manueller Vereinsöffentlicher Ordner
+    icon: gavel
     read: [mitglied]
     write: [mitglied]
     registers:
@@ -34,6 +36,7 @@ folders:
       5: Durch Paginierstempel 1 (aktuell bei Zuri Klaschka) nummerierte Schriftstücke (M)
   - prefix: 6 # WBD 6X XXX
     label: Finanzen
+    icon: coins
     read: [kassenprueferli]
     write: [finanzvorstand, vorstand]
     registers:
@@ -43,6 +46,7 @@ folders:
       3: Spendenbescheinigungen (A)
   - prefix: 7 # WBD 7X XXX
     label: Mitgliedschaft / DSGVO
+    icon: id-badge-2
     read: [dsgvo]
     write: [dsgvo]
     registers:
@@ -55,6 +59,7 @@ folders:
       6: Lizenzvereinbarungen (CLAs, Abweichungserklärungen gem. § 5 LizVO, etc.) (A)
   - prefix: 8
     label: Vorstandsinterna
+    icon: briefcase
     read: [vorstand]
     write: [vorstand]
     registers:
@@ -64,6 +69,7 @@ folders:
       3: Beschreibung öffentlicher Artefkate. Enthält (idealerweise) Dokumentation zu sämmtlichen öffentlichen Artefakten des Vereins, sei das die Website, Social Media Accounts, Open-Source-Software oder sonstige lizenzrechtlich relevante Artefakte. (A)
   - prefix: 91 # WBD 91X XXX
     label: Vertrauenspersonen
+    icon: heart-handshake
     read: [vertrauenspersonen-int]
     write: [vertrauenspersonen-int]
     registers:

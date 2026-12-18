@@ -1,8 +1,5 @@
 import { Hono } from "@hono/hono"
-import { css } from "@hono/hono/css"
-import { FileUpload } from "../components/FileUpload.tsx"
 import { withUser } from "../middleware/with-user.tsx"
-import { LinkCard } from "../components/link-card.tsx"
 import { withConfig } from "../middleware/with-config.ts"
 import { t } from "@wuespace/honolate"
 
@@ -38,30 +35,8 @@ dashboardRouter
             <code>{c.var.user.id}</code>
           )}.`}
         </p>
-        {c.var.config.asnGeneratorUrl && (
-          <LinkCard
-            title={t`Generate document (${c.var.config.asnPrefix}) numbers`}
-            subtitle={t`Before you can archive documents using the DMS, you need to generate unique document numbers for them. Follow this link to generate some.`}
-            target="_blank"
-            href={c.var.config.asnGeneratorUrl}
-          />
-        )}
-        <div className="panel">
-          <h2 className="panel-heading">
-            {t`Upload a document`}
-          </h2>
-          <p className="panel-block">
-            {t`You can upload a document here. After it got processed, it will appear in your inbox.`}
-          </p>
-          <div className="panel-block">
-            <div
-              class={css`
-                width: 100%;
-              `}
-            >
-              <FileUpload />
-            </div>
-          </div>
-        </div>
+        <p className="block">
+          <a href="/logout" className="button">{t`Logout`}</a>
+        </p>
       </div>,
     ))

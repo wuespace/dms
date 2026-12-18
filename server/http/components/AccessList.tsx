@@ -1,4 +1,4 @@
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 import { t } from "@wuespace/honolate"
 
 /**
@@ -26,7 +26,7 @@ export function AccessList({
         {readOnlyRoles.map((r) => (
           <span
             key={r}
-            class={cx("tag", hasRole(r) && "is-primary")}
+            class={classNames("tag", hasRole(r) && "is-primary")}
           >
             {r}
           </span>
@@ -37,7 +37,7 @@ export function AccessList({
         {readWriteRoles.map((w) => (
           <span
             key={w}
-            class={cx("tag", hasRole(w) && "is-primary")}
+            class={classNames("tag", hasRole(w) && "is-primary")}
           >
             {w}
           </span>

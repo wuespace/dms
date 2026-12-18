@@ -3,14 +3,17 @@ import { LocalizedHttpException, lt } from "@wuespace/honolate"
 import { Config, getConfig } from "../../getConfig.ts"
 import { runWithLogContext } from "../../log.ts"
 
-/**
- * Middleware that fetches and attaches the server configuration to the context.
- */
-export const withConfig = createMiddleware<{
+/** Context variables set by {@link withConfig}. */
+export type WithConfigEnv = {
   Variables: {
     readonly config: Config
   }
-}>(async (c, next) => {
+}
+
+/**
+ * Middleware that fetches and attaches the server configuration to the context.
+ */
+export const withConfig = createMiddleware<WithConfigEnv>(async (c, next) => {
   if (c.get("config")) {
     return next()
   }

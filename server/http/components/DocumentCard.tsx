@@ -1,4 +1,4 @@
-import { cx } from "@hono/hono/css"
+import { classNames } from "./classNames.ts"
 import { html } from "@hono/hono/html"
 import { t } from "@wuespace/honolate"
 import { ArchivedDocument } from "../../model/documents/ArchivedDocument.ts"
@@ -81,7 +81,7 @@ export function DocumentCard(
           </>
         )}
       <p
-        class={cx(
+        class={classNames(
           "content document_card__preview",
         )}
       >
