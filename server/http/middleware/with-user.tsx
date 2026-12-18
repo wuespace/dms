@@ -113,9 +113,9 @@ async function oidcClaimsHook(
   }).safeParse({
     id: claims?.[oidcConfig.OIDC_UID_CLAIM] ?? orig?.id ??
       orig?.[oidcConfig.OIDC_UID_CLAIM],
-    name: claims?.[oidcConfig.OIDC_NAME_CLAIM] ??
+    name: claims?.[oidcConfig.OIDC_NAME_CLAIM] ?? orig?.name ??
       orig?.[oidcConfig.OIDC_NAME_CLAIM],
-    roles: claims?.[oidcConfig.OIDC_ROLES_CLAIM] ??
+    roles: claims?.[oidcConfig.OIDC_ROLES_CLAIM] ?? orig?.roles ??
       orig?.[oidcConfig.OIDC_ROLES_CLAIM] ?? [],
   })
 
