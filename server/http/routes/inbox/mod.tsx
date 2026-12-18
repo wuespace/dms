@@ -1,20 +1,21 @@
 import { Hono } from "@hono/hono"
 import { LocalizedHttpException, lt, t } from "@wuespace/honolate"
-import { dismissInboxDocument } from "../../document-lifecycle/inbox-dismiss.ts"
-import { inboxToArchive } from "../../document-lifecycle/inbox-to-archived.ts"
-import { InboxDocumentModel } from "../../model/documents/InboxDocument.ts"
-import { ActionButton } from "../components/ActionButton.tsx"
-import { DocumentCard } from "../components/DocumentCard.tsx"
-import { DocumentMetadataForm } from "../components/DocumentMetadataForm.tsx"
-import { FileUpload } from "../components/FileUpload.tsx"
-import { WithPDFPreview } from "../components/WithPDFPreview.tsx"
-import { withConfig } from "../middleware/with-config.ts"
-import { withDB } from "../middleware/with-db.ts"
-import { withUser } from "../middleware/with-user.tsx"
-import { archivedDocumentValidator } from "../validators/archived-document.ts"
-import { DocumentGrid } from "../components/DocumentGrid.tsx"
-import { DocumentGridLayoutSelector } from "../components/DocumentGridLayoutSelector.tsx"
-import { UnprocessedDocumentModel } from "../../model/documents/UnprocessedDocument.ts"
+import { dismissInboxDocument } from "../../../document-lifecycle/inbox-dismiss.ts"
+import { inboxToArchive } from "../../../document-lifecycle/inbox-to-archived.ts"
+import { InboxDocumentModel } from "../../../model/documents/InboxDocument.ts"
+import { ActionButton } from "../../components/ActionButton.tsx"
+import { DocumentMetadataForm } from "../../components/DocumentMetadataForm.tsx"
+import { WithPDFPreview } from "../../components/WithPDFPreview.tsx"
+import { renderFragment } from "../../render-fragment.tsx"
+import { withConfig } from "../../middleware/with-config.ts"
+import { withDB } from "../../middleware/with-db.ts"
+import { withUser } from "../../middleware/with-user.tsx"
+import { archivedDocumentValidator } from "../../validators/archived-document.ts"
+import { InboxStep } from "./components/InboxStep.tsx"
+import { inboxStepNumber } from "./inbox-step.ts"
+import { shouldTriggerInboxChanged } from "./inbox-changed.ts"
+import { NewDocumentPage } from "./pages/NewDocumentPage.tsx"
+import { UnprocessedDocumentModel } from "../../../model/documents/UnprocessedDocument.ts"
 
 export const inboxRouter = new Hono()
   .use(withConfig, withDB, withUser)
@@ -35,32 +36,36 @@ inboxRouter.get("/", async (c) => {
   }
 
   return c.render(
-    <div class="section">
-      <title>{t`Inbox - WüSpace DMS`}</title>
-      <h1 class="title is-2">{t`Inbox`}</h1>
-      <p class="subtitle is-4">
-        {t`Your uploaded documents will appear here. Add metadata to archive them.`}
-      </p>
-      <FileUpload />
-      <div
-        // Placeholder div to load unprocessed document notifications via htmx
-        hx-get="/inbox/unprocessed"
-        hx-trigger="load, every 2s"
-        hx-swap="innerHTML"
-      />
-      <DocumentGrid
-        noDocumentsFoundMessage={t`There are no documents in your inbox. Upload some files to get started or wait for uploaded files to finish processing.`}
-      >
-        {inboxDocuments.map((doc) => (
-          <DocumentCard
-            doc={doc}
-            asnPrefix={c.var.config.asnPrefix}
-            href={`/inbox/${doc.id}`}
-          />
-        ))}
-      </DocumentGrid>
-      {!!inboxDocuments.length && <DocumentGridLayoutSelector />}
-    </div>,
+    <NewDocumentPage
+      asnPrefix={c.var.config.asnPrefix}
+      asnGeneratorUrl={c.var.config.asnGeneratorUrl}
+      inboxDocuments={inboxDocuments}
+    />,
+  )
+})
+
+inboxRouter.get("/list", async (c) => {
+  const inboxCollection = new InboxDocumentModel(c.var.db, c.var.user)
+  const [inboxDocuments, getInboxDocsError] = await inboxCollection.get()
+
+  if (getInboxDocsError) {
+    throw new LocalizedHttpException({
+      status: 500,
+      technicalMessage: "Failed to get inbox documents",
+      localizedTitle: lt`Failed to get inbox documents`,
+      localizedMessage:
+        lt`An error occurred while fetching the inbox documents. Please try again later or contact support.`,
+      cause: getInboxDocsError,
+    })
+  }
+
+  return renderFragment(
+    c,
+    <InboxStep
+      step={inboxStepNumber(c.var.config)}
+      documents={inboxDocuments}
+      asnPrefix={c.var.config.asnPrefix}
+    />,
   )
 })
 
@@ -83,11 +88,21 @@ inboxRouter.get("/unprocessed", async (c) => {
     })
   }
 
+  const known = c.req.query("known")
+  if (known !== undefined) {
+    const [inboxCount] = await new InboxDocumentModel(c.var.db, c.var.user)
+      .count()
+    if (inboxCount !== null && shouldTriggerInboxChanged(known, inboxCount)) {
+      c.header("HX-Trigger", "inbox-changed")
+    }
+  }
+
   if (unprocessedDocuments.length === 0) {
     return c.html("")
   }
 
-  return c.html(
+  return renderFragment(
+    c,
     <article class="notification mb-4 is-warning">
       <p>
         {t`${unprocessedDocuments.length} documents have been uploaded but not yet processed. They will be processed automatically in the background.`}

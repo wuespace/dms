@@ -51,6 +51,10 @@
   }
 }
 
+.app-sidebar__action--wide {
+  grid-column: 1 / -1;
+}
+
 .app-sidebar__action-label {
   max-width: 100%;
   white-space: nowrap;

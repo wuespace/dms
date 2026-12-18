@@ -1,0 +1,21 @@
+.asn-folder-hint {
+  margin-top: 0.5rem;
+  font-size: var(--bulma-size-small);
+}
+
+.asn-folder-hint__folder {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  .access-tag {
+    margin-left: auto;
+  }
+}
+
+.asn-folder-hint__register {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--bulma-text-weak);
+}

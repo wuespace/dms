@@ -22,7 +22,7 @@ import { Config } from "../getConfig.ts"
  * - The returned array preserves the iteration order of `config.folders` and the enumeration order of each
  *   folder's `registers`.
  */
-export function getAllRegisters(config: Config) {
+export function getAllRegisters(config: Pick<Config, "folders">) {
   const result = []
 
   for (const folder of config.folders) {
@@ -62,25 +62,30 @@ export function getAllRegisters(config: Config) {
  * - Because `prefix` values are interpreted as regular expressions, ensure they are safe and
  *   properly escaped if they originate from untrusted input.
  */
-export function getRegisterInformation(asn: string, config: Config) {
-  const registers = getAllRegisters(config)
+export function getRegisterInformation(
+  asn: string,
+  config: Pick<Config, "folders">,
+) {
+  // Only registers of the folder the ASN belongs to (longest folder match).
+  const matchedFolder = getFolderInformation(asn, config)
+  if (!matchedFolder) return
 
   for (
     const { prefix, register, folderPrefix, registerPrefix, folder }
-      of registers
+      of getAllRegisters(config)
   ) {
-    if (new RegExp(`^${prefix}`).test(asn)) {
+    if (folder === matchedFolder && new RegExp(`^${prefix}`).test(asn)) {
       return { prefix, register, folderPrefix, registerPrefix, folder }
     }
   }
 }
 
 /**
- * Returns the first folder object from the provided configuration whose prefix matches the start of the given ASN.
+ * Returns the folder object (longest matching prefix wins) from the provided configuration whose prefix matches the start of the given ASN.
  *
  * The function iterates through `config.folders`,
  * testing each folder's `prefix` against `asn` using a regular expression anchored at the beginning (`new RegExp(\`^${prefix}\`)`).
- * It returns the first folder that matches, or `undefined` if none match.
+ * It returns the folder with the longest match, or `undefined` if none match.
  *
  * @param asn - The ASN string to test (e.g. "12345"). Matching is performed against the start of this string.
  * @param config - A configuration object that contains a `folders` array. Each folder is expected to have a `prefix` string property.
@@ -90,20 +95,35 @@ export function getRegisterInformation(asn: string, config: Config) {
  * - Prefixes are interpolated directly into a `RegExp`.
  *   If a prefix contains regular expression metacharacters, matching behavior may be unexpected.
  *   Escape prefixes if you require literal matching.
- * - Matching stops at the first match found; order of `config.folders` determines precedence.
+ * - The longest match wins (`91` before `9`); on equal length the first in `config.folders` wins.
  * - If `config.folders` is empty or not provided, the function will return `undefined`.
  *
  * @example
  * // Given config.folders = [{ prefix: "1", ... }, { prefix: "2" }]
  * getFolderInformation("123", config) // -> returns the folder with prefix "1"
  */
-export function getFolderInformation(asn: string, config: Config) {
+export function getFolderInformation(
+  asn: string,
+  config: Pick<Config, "folders">,
+) {
+  return matchFolder(asn, config)?.folder
+}
+
+/**
+ * Finds the folder with the longest matching prefix and the matched text.
+ * Shared by `getFolderInformation` and `resolveAsnLocation`.
+ */
+function matchFolder(asn: string, config: Pick<Config, "folders">) {
+  let best: { folder: Config["folders"][number]; matched: string } | undefined
   for (const folder of config.folders) {
-    const { prefix } = folder
-    if (new RegExp(`^${prefix}`).test(asn)) {
-      return folder
+    const matched = new RegExp(`^${folder.prefix}`).exec(asn)?.[0]
+    if (
+      matched !== undefined && matched.length > (best?.matched.length ?? -1)
+    ) {
+      best = { folder, matched }
     }
   }
+  return best
 }
 
 /**
@@ -160,4 +180,45 @@ export function getShadowingPrefixes(
     .map((g) => g.prefix)
     .filter((p) => own.some((o) => p.length > o.length && p.startsWith(o)))
   return [...new Set(shadowing)]
+}
+
+/**
+ * The folder and (if already determined) register a possibly partial
+ * document number belongs to.
+ */
+export type AsnLocation = {
+  folder: FolderEntry
+  register?: { prefix: string; label: string }
+}
+
+/**
+ * Resolves the folder and register a (possibly partial) document number
+ * belongs to, using the same resolution as `getFolderInformation`.
+ *
+ * The longest matching folder prefix wins (`91` before `9`). The register is
+ * only returned once the number covers the register's full prefix.
+ *
+ * @param asn the number typed so far, without the `asnPrefix`
+ * @param config the application configuration
+ * @returns the location, or `undefined` for empty or unknown numbers
+ */
+export function resolveAsnLocation(
+  asn: string,
+  config: Pick<Config, "folders">,
+): AsnLocation | undefined {
+  const value = asn.trim()
+  if (!value) {
+    return undefined
+  }
+  const match = matchFolder(value, config)
+  if (!match) {
+    return undefined
+  }
+  // The literal prefix (`[1-4]` + "2…" -> "2") for display.
+  const folder = { ...match.folder, prefix: match.matched }
+  const register = Object.entries(folder.registers)
+    .map(([key, label]) => ({ prefix: `${folder.prefix}${key}`, label }))
+    .filter((entry) => value.startsWith(entry.prefix))
+    .sort((a, b) => b.prefix.length - a.prefix.length)[0]
+  return { folder, register }
 }

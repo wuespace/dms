@@ -6,9 +6,12 @@ import { getLogger } from "../../log.ts"
 import {
   getFolderInformation,
   getRegisterInformation,
+  resolveAsnLocation,
 } from "../../model/asn-configuration.ts"
 import { ArchivedDocumentModel } from "../../model/documents/ArchivedDocument.ts"
 import { getVisibleTags, parseTags } from "../../model/tags.ts"
+import { renderFragment } from "../render-fragment.tsx"
+import { AsnFolderHint } from "../components/asn-info/AsnFolderHint.tsx"
 import { withConfig } from "../middleware/with-config.ts"
 import { withDB } from "../middleware/with-db.ts"
 import { withUser } from "../middleware/with-user.tsx"
@@ -46,6 +49,26 @@ export const uiSupportRouter = new Hono()
     return c.json({
       tags: tags,
     })
+  })
+  // MARK: /__/asn-info
+  // Returns an HTML fragment showing the folder/register of a (partial) number.
+  // Empty when nothing matches.
+  .get("/asn-info", (c) => {
+    const location = resolveAsnLocation(
+      c.req.query("asn") ?? "",
+      c.var.config,
+    )
+    if (!location) {
+      return c.html("")
+    }
+    return renderFragment(
+      c,
+      <AsnFolderHint
+        location={location}
+        asnPrefix={c.var.config.asnPrefix}
+        roles={c.var.user.roles}
+      />,
+    )
   })
   // MARK: Client Side Validators
   // These validators are used by the async-form-validation module on the client side.

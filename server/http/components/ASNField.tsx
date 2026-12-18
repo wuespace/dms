@@ -11,14 +11,16 @@ import { useRequestContext } from "@hono/hono/jsx-renderer"
  * - required: Whether the field is required.
  * - form: The form attribute to associate the input with a specific form.
  * - asnGeneratorUrl: An optional URL to generate a new ASN.
+ * - showFolderHint: Show the folder and register of the typed number below the input.
  * Any `data-` attributes can also be passed and will be applied to the input element.
  */
 export function ASNField(
-  { value, required, form, asnGeneratorUrl, ...dataProps }: {
+  { value, required, form, asnGeneratorUrl, showFolderHint, ...dataProps }: {
     value?: string
     required?: boolean
     form?: string
     asnGeneratorUrl?: string
+    showFolderHint?: boolean
     [key: `data-${string}`]: unknown
   },
 ) {
@@ -49,6 +51,14 @@ export function ASNField(
           />
         </p>
       </div>
+      {showFolderHint && (
+        <div
+          hx-get="/__/asn-info"
+          hx-trigger="load, input from:#asn changed delay:250ms"
+          hx-include="#asn"
+          hx-swap="innerHTML"
+        />
+      )}
     </div>
   )
 }
